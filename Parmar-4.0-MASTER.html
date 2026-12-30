@@ -331,10 +331,9 @@ function renderNotifications() {
 function showSubjects() {
     setProgress(30);
     document.getElementById('view-title').classList.add('hidden');
-    document.getElementById('search-wrapper').classList.add('hidden');
+    document.getElementById('search-wrapper').classList.remove('hidden');
     document.getElementById('subjectSearch').value = '';
     document.getElementById('no-results').classList.add('hidden');
-    for (const el of document.getElementById('subject-list').children) el.style.display = ''; 
     const list = document.getElementById('subject-list');
     list.innerHTML = '';
     course.subjects.forEach((s, i) => {
@@ -347,10 +346,8 @@ function showSubjects() {
     const dot = document.getElementById('notif-dot');
     dot.innerText = DATA.notifications.length;
     dot.classList.remove('hidden');
-    
+    for (const el of list.children) el.style.display = '';
 }
-
-
 function filterSubjects() {
     const val = document.getElementById('subjectSearch').value.toUpperCase();
     const items = document.getElementById('subject-list').children;
@@ -366,7 +363,7 @@ function filterSubjects() {
 function showCategories(si) {
     curS = si;
     setProgress(60);
-    document.getElementById('search-wrapper').classList.remove('hidden');
+    document.getElementById('search-wrapper').classList.add('hidden');
     document.getElementById('view-title').classList.remove('hidden');
     document.getElementById('view-title').innerText = course.subjects[si].name;
     document.getElementById('category-list').innerHTML = `
@@ -380,11 +377,9 @@ function showCategories(si) {
         </div>`;
     showSection('category-section');
     document.getElementById('subjectSearch').value = '';
-    const items = document.getElementById('subject-list')?.children;
-    if(items) for(let el of items) el.style.display = '';
+    for (const el of document.getElementById('subject-list').children) el.style.display = '';
     document.getElementById('no-results').classList.add('hidden');
 }
-
 function showItems(type) {
     setProgress(100);
     const items = course.subjects[curS][type] || [];
